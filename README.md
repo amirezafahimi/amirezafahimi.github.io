@@ -1,1 +1,1 @@
-See my resume in https://amirezafahimi.github.io/
+You can find my resume here: https://amirezafahimi.github.io/
