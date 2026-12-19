@@ -121,7 +121,7 @@ h1 b{font-weight:700;display:block}
     <h2><small>About</small>Eight years of shipping Android, from wall panels to millions of phones.</h2>
   </div>
   <div class="rv">
-    <p>I'm an Android developer who cares about <strong>clean architecture</strong> and <strong>stable releases</strong>. My work has covered smart home control, a cryptocurrency exchange and, today, a consumer app with 12 million users.</p>
+    <p>I'm an Android developer who focuses on <strong>multi-module Clean Architecture</strong>, <strong>offline-first reliability</strong> and <strong>stable releases</strong>. My work has covered smart home control, a cryptocurrency exchange and, today, a consumer app with 12 million users.</p>
     <p>Lately I've focused on two things: <strong>modernizing large codebases</strong> without breaking them, and making <strong>AI agents</strong> a real part of how my team ships — not a side experiment.</p>
     <div class="stats">
       <div class="stat"><b>8+</b><span>years building Android apps</span></div>
@@ -207,10 +207,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 {
 const jobs=[
  {when:"Jan 2024 – Present",title:"Android Developer",co:"HafHashtad",d:"Consumer Android app with 12 million users.",
-  b:["Architected an offline-first funnel tracking system on the Outbox pattern (Room outbox + batched WorkManager sync with retries), so about 95% fewer analytics events are lost.",
-     "Led the move from RxJava to Coroutines & Flow, migrated about 70% of screens to Jetpack Compose and standardized Clean Architecture across 12 modules, lowering cold start time by around 25% (Macrobenchmark).",
+  b:["Designed an offline-first funnel tracking system on the Outbox pattern (Room + WorkManager), queuing events locally and sending them in background batches with retries, so the app stays fast and cuts lost events by about 80%.",
+     "Led the team's move from RxJava to Coroutines & Flow, migrated about 70% of screens to Jetpack Compose and standardized Clean Architecture across 12 modules, lowering cold start time by around 25% (Macrobenchmark).",
      "Built an on-device bank card scanner (CameraX, ML Kit) as a reusable module, cutting manual card entry by about 70%.",
-     "Rolled out AI coding agents (Claude Code, Cursor) and MCP-based workflows to a team of 6, halving boilerplate and migration work; test coverage rose from 40% to 75% (SonarQube) and PR turnaround fell by about 35%.",
+     "Proposed and introduced AI coding agents (Claude Code, Cursor) and MCP workflows to a team of 6, halving boilerplate work; core-module test coverage rose from 40% to about 95% (SonarQube) and PRs got reviewed faster.",
      "Sustained a 99.8% crash-free session rate (Firebase Crashlytics) for an app with 12 million users."],
   t:["Kotlin","Jetpack Compose","Coroutines","Flow","Clean Architecture","Room","WorkManager","CameraX","ML Kit","Claude Code","MCP"]},
  {when:"Jan 2023 – Jan 2024",title:"Android Developer",co:"Rabex Cryptocurrency Exchange",d:"Android app of a crypto exchange with 300,000+ users.",
@@ -220,7 +220,7 @@ const jobs=[
   t:["Kotlin","MVVM","Firebase","CI/CD"]},
  {when:"Jan 2019 – Jan 2023",title:"Android Developer",co:"Hinava Smart Home",d:"Apps and wall-panel UI for real-time smart home control.",
   b:["Created the Hinava-Solo app, which controls smart home devices in real time over REST APIs and WebSockets.",
-     "Designed a landscape UI for wall-mounted touch panels, which helped drive about 90% growth in panel sales.",
+     "Implemented a landscape UI for wall-mounted touch panels, which helped drive about 90% growth in panel sales.",
      "Refactored the Hinava-Client app into a cleaner, modular structure and fixed all memory leaks (LeakCanary), making new features faster to build and easier to extend.",
      "Wrote unit and integration tests for device-control flows, bringing crashes and support requests down by about 30%."],
   t:["Java","Kotlin","WebSocket","Retrofit","JUnit"]}
@@ -230,9 +230,9 @@ const tags=a=>`<div class="tags">${a.map(x=>`<span>${esc(x)}</span>`).join('')}<
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job rv"><div class="jc"><div class="jh"><h3>${esc(j.title)}</h3><span class="when">${esc(j.when)}</span></div><p class="co">${esc(j.co)}</p><p class="d">${esc(j.d)}</p><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${tags(j.t)}</div></article>`).join('');
 const sk=[
  ["AI & Agents","Claude Code, Cursor, MCP, Agent Workflows, Prompting",1],
- ["Languages","Kotlin, Java"],["UI","Jetpack Compose, XML, Data Binding"],["Architecture","Clean Architecture, MVVM, SOLID"],
+ ["Languages","Kotlin, Java"],["UI","Jetpack Compose, XML, Data Binding"],["Architecture","Clean Architecture, Multi-module, MVVM, MVI"],
  ["Async","Coroutines, Flow, RxJava"],["Networking","Retrofit, OkHttp, WebSocket"],["DI","Hilt, Dagger, Koin"],
- ["Data","Room, SQLite"],["Testing","JUnit, Mockito, Robolectric"],
+ ["Data","Room, SQLite, WorkManager"],["Testing","JUnit, Mockito, Robolectric, Macrobenchmark"],
  ["Firebase","Analytics, Crashlytics, FCM"],["CI/CD & Tools","GitLab CI, Jenkins, Git, Gradle, Google Play Console"],["Maps","Google Maps SDK"]
 ];
 document.getElementById('sk').innerHTML=sk.map(([h,v,hl])=>`<div class="sk rv${hl?' hl':''}"><h3>${esc(h)}</h3>${tags(v.split(', '))}</div>`).join('');
